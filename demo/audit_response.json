@@ -1,0 +1,64 @@
+{
+  "resources_found": 6,
+  "resource_summary": [
+    {
+      "type": "aws_instance",
+      "name": "web_server"
+    },
+    {
+      "type": "aws_instance",
+      "name": "worker"
+    },
+    {
+      "type": "aws_s3_bucket",
+      "name": "data_lake"
+    },
+    {
+      "type": "aws_db_instance",
+      "name": "main_db"
+    },
+    {
+      "type": "aws_security_group",
+      "name": "web_sg"
+    },
+    {
+      "type": "aws_lambda_function",
+      "name": "processor"
+    }
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "resource": "web_server",
+      "issue": "Large instance type 'm5.4xlarge' may be over-provisioned",
+      "recommendation": "Review CloudWatch CPU utilization; consider right-sizing or Spot instances"
+    },
+    {
+      "severity": "high",
+      "resource": "data_lake",
+      "issue": "S3 bucket has public-read ACL",
+      "recommendation": "Set acl to 'private' and use bucket policies for controlled access"
+    },
+    {
+      "severity": "medium",
+      "resource": "main_db",
+      "issue": "RDS instance is not multi-AZ",
+      "recommendation": "Enable multi_az = true for production workloads"
+    },
+    {
+      "severity": "high",
+      "resource": "web_sg",
+      "issue": "Security group allows traffic from 0.0.0.0/0",
+      "recommendation": "Restrict CIDR blocks to known IP ranges"
+    }
+  ],
+  "recommendations": [
+    {
+      "title": "Enable Infrastructure as Code best practices",
+      "impact": "Improved auditability and reproducibility",
+      "effort": "low",
+      "details": "Use remote state, enforce tagging, and integrate plan/apply into CI/CD"
+    }
+  ],
+  "duration_seconds": 0
+}

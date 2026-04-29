@@ -1,0 +1,38 @@
+{
+  "tool": "estimate_monthly_cost",
+  "result": {
+    "total_monthly_usd": 711,
+    "breakdown": [
+      {
+        "resource": "web_server",
+        "type": "aws_instance",
+        "monthly_cost_usd": 560
+      },
+      {
+        "resource": "worker",
+        "type": "aws_instance",
+        "monthly_cost_usd": 15
+      },
+      {
+        "resource": "data_lake",
+        "type": "aws_s3_bucket",
+        "monthly_cost_usd": 5
+      },
+      {
+        "resource": "main_db",
+        "type": "aws_db_instance",
+        "monthly_cost_usd": 130
+      },
+      {
+        "resource": "web_sg",
+        "type": "aws_security_group",
+        "monthly_cost_usd": 0
+      },
+      {
+        "resource": "processor",
+        "type": "aws_lambda_function",
+        "monthly_cost_usd": 1
+      }
+    ]
+  }
+}
